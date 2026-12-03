@@ -1,0 +1,32 @@
+---
+name: pull-request
+description: Finalize approved changes into a pull request by adding, committing, rebasing, squashing, and drafting a new pull request
+---
+
+## Checklist
+
+1. Run the CI steps locally to ensure everything passes. If it doesn't, inform the developer.
+2. Stage and commit the approved changes.
+   1. If there are any sloppy "wip," "fixup," or "draft" commits, squash them into the previous most logical commit.
+3. Rebase onto `main`.
+4. Create a draft pull request:
+   1. Check if an open PR already exists.
+   2. If no open PR exists yet, open a new one.
+   3. If a PR already exists, update the existing branch and PR.
+   4. If the branch history was rewritten locally, push with `--force-with-lease` when updating the PR.
+   5. Use this format for the title: `[ticket number] - [short description of the change]`
+   6. Include a more detailed description in the body, preferring single sentence bullet points.
+      1. If the work is related to a GH issue, link it in this format: `related to #1234`
+      2. If the work fully resolves a GH issue, link it in this format: `resolves #1234`
+
+## Rules
+
+- NEVER push direct to `main`
+- Sign off all PR bodies with "pr drafted by ai slop cannon"
+
+
+Where Skills Live
+
+    Project-specific skills: .agents/skills/<name>/SKILL.md
+
+    Global (personal) skills: ~/.agents/skills/<name>/SKILL.md
